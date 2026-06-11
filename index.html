@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codexion Coder Logs Visualizer</title>
+    <meta name="description" content="Visualize Codexion coder log output as an interactive Gantt chart in a static web app.">
+    <meta name="keywords" content="Codexion, coder, visualization, simulator, logs, concurrency, dongles, compile, debug, refactor">
+    <meta name="author" content="shrimech">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Codexion Coder Logs Visualizer">
+    <meta property="og:description" content="Interactive visualizer for Codexion coder log output, showing dongle acquisition and concurrency states.">
+    <meta property="og:image" content="icon.png">
+    <meta property="og:url" content="./">
+    <meta property="og:type" content="website">
+    <link rel="canonical" href="./">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-links">
+            <a id="github-button" href="https://github.com/shrimech" target="_blank" rel="noopener noreferrer" aria-label="Open shrimech GitHub profile">GitHub</a>
+            <span class="profile-tag">shrimech</span>
+        </div>
+        <h1>💻 Codexion Coder Logs Visualizer</h1>
+        <p class="hero-copy">Turn Codexion concurrency logs into a clear timeline so students can inspect resource contention, scheduler decisions, and burnout behavior.</p>
+    </header>
+    <main>
+        <section class="hero-panels">
+            <div class="panel">
+                <h2>How it works</h2>
+                <p>Paste your simulator output and the visualizer will render each coder's lifecycle as a labeled timeline. This helps you understand whether your scheduler behaves correctly and where delays or deadlocks occur.</p>
+                <ul>
+                    <li>Support for Codexion log actions: dongle acquisition, compiling, debugging, refactoring, burnout.</li>
+                    <li>Interactive zoom with time-based rendering.</li>
+                    <li>Responsive, education-focused interface for peer reviews and project defense.</li>
+                </ul>
+            </div>
+            <div class="panel panel-accent">
+                <h2>Expected log format</h2>
+                <pre><code>0 1 has taken a dongle
+1 1 has taken a dongle
+1 1 is compiling
+201 1 is debugging
+401 1 is refactoring
+402 2 has taken a dongle
+403 2 has taken a dongle
+403 2 is compiling
+603 2 is debugging
+803 2 is refactoring
+1204 3 burned out</code></pre>
+            </div>
+        </section>
+
+        <section class="visualization">
+            <div class="sidebar">
+                <div class="control-card">
+                    <div class="control-header">
+                        <h2>Input logs</h2>
+                        <span id="log-status" class="log-status">Ready</span>
+                    </div>
+                    <label for="logs-input">Paste your Codexion logs</label>
+                    <textarea id="logs-input" placeholder="Paste your Codexion logs here with one event per line"></textarea>
+                    <div class="button-row">
+                        <button id="sample-button" type="button">Load sample logs</button>
+                        <button id="clear-button" type="button">Clear</button>
+                        <button id="generate-button" type="button" class="primary">Render chart</button>
+                    </div>
+                    <div class="control-footer">
+                        <p>Tip: Use output from your Codexion simulator for the most accurate timeline.</p>
+                    </div>
+                </div>
+                <div class="legend-card">
+                    <h2>Legend</h2>
+                    <div class="legend-grid">
+                        <div><span class="legend-item dongle"></span> Dongle acquisition</div>
+                        <div><span class="legend-item compiling"></span> Compiling</div>
+                        <div><span class="legend-item debugging"></span> Debugging</div>
+                        <div><span class="legend-item refactoring"></span> Refactoring</div>
+                        <div><span class="legend-item burnout"></span> Burned out</div>
+                        <div><span class="legend-item unknown"></span> Unknown action</div>
+                    </div>
+                    <div class="zoom-control">
+                        <label for="zoom-slider">Zoom</label>
+                        <input type="range" id="zoom-slider" min="0.5" max="5" step="0.1" value="1.5">
+                        <span id="zoom-level">1.5x</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chart-panel">
+                <div class="chart-header">
+                    <div>
+                        <h2>Timeline preview</h2>
+                        <p>View each coder’s lifecycle and the timing of key events.</p>
+                    </div>
+                    <div id="chart-message" class="chart-message">Paste logs and press render.</div>
+                </div>
+                <div id="gantt-container" class="gantt-container"></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>Built for educational use with Codexion project logs. Designed to help students analyze concurrency and scheduling behavior.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
